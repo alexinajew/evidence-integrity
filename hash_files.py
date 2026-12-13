@@ -3,6 +3,7 @@ import csv, os, argparse
 
 parser = argparse.ArgumentParser(description="Hash every file in a folder")
 parser.add_argument("folder")
+parser.add_argument("output") 
 args = parser.parse_args()
 folder = args.folder
 
@@ -13,7 +14,7 @@ def hash_file(path):
     h.update(data)
     return h.hexdigest()             
 
-with open(r"D:\Self-Project\dfir\hashes.csv", "w", newline="") as f:
+with open(args.output, "w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow(["path", "sha256"])
     for root, dirs, files in os.walk(folder):
@@ -22,4 +23,4 @@ with open(r"D:\Self-Project\dfir\hashes.csv", "w", newline="") as f:
             digest = hash_file(path)         
             writer.writerow([path, digest])  
 
-
+print("Done! Saved to", args.output)
