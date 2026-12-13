@@ -1,7 +1,10 @@
 import hashlib
-import csv, os
+import csv, os, argparse
 
-folder = r"D:\Self-Project\dfir\warmups"
+parser = argparse.ArgumentParser(description="Hash every file in a folder")
+parser.add_argument("folder")
+args = parser.parse_args()
+folder = args.folder
 
 def hash_file(path):
     h = hashlib.sha256()
