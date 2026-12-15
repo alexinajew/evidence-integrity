@@ -1,4 +1,8 @@
+# Compare two hash CSVs and print ADDED / CHANGED / DELETED files.
+# Usage: python compare_hashes.py <baseline.csv> <new.csv>   (baseline first)
+
 import csv
+import argparse
 
 # MACHINE 1: turns a CSV file into a dict
 def load_hashes(filename):
@@ -21,8 +25,6 @@ def compare(old, new):
             print("DELETED:", path)
 
 # USE THE MACHINES
-import argparse
-
 parser = argparse.ArgumentParser(description="Compare two hash CSV files")
 parser.add_argument("old")
 parser.add_argument("new")
